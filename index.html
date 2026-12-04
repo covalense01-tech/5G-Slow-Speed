@@ -373,20 +373,18 @@
             <div class="checkbox-column"><label class="TTRaisedOption" style="display: none;"><input name="action-taken-check" type="checkbox" value="TT Raised">TT Raised</label> <input name="action-taken-check" type="checkbox" value="Restart the Router/CPE">Restart the Router/CPE<br>
                 <input name="action-taken-check" type="checkbox" value="Restart the ONT">Restart the ONT<br><input name="action-taken-check" type="checkbox" value="Restart STB">Restart STB<br><input name="action-taken-check" type="checkbox" value="Restart Customer Device">Restart
                 Customer Device<br><input name="action-taken-check" type="checkbox" value="Restart Mesh">Restart Mesh<br><input name="action-taken-check" type="checkbox" value="Reconfigured login credentials">Reconfigured login credentials <br>
-                <input name="action-taken-check" type="checkbox" value="Reset and Reconfigured Router/CPE">Reset and Reconfigured Router/CPE<br><input name="action-taken-check" type="checkbox" value="Reset and Reconfigured Mesh">Reset and Reconfigured
-                Mesh
-                <br><input name="action-taken-check" type="checkbox" value="Reset and Reconfigured STB">Reset and Reconfigured STB<br><input name="action-taken-check" type="checkbox" value="Advised to Pay">Advised to Pay<br><input name="action-taken-check"
-                    type="checkbox" value="Advised to contact device support center">Advised to contact device support center</div>
+                <input
+                    name="action-taken-check" type="checkbox" value="Reset and Reconfigured Router/CPE">Reset and Reconfigured Router/CPE<br><input name="action-taken-check" type="checkbox" value="Reset and Reconfigured Mesh">Reset and Reconfigured Mesh<br><input name="action-taken-check" type="checkbox" value="Reset and Reconfigured STB">Reset
+                    and Reconfigured STB<br><input name="action-taken-check" type="checkbox" value="Advised to Pay">Advised to Pay<br><input name="action-taken-check" type="checkbox" value="Advised to contact device support center">Advised to contact
+                    device support center</div>
             <div class="checkbox-column"><input name="action-taken-check" type="checkbox" value="Educated the customer">Educated the customer<br><input name="action-taken-check" type="checkbox" value="Pitch Mesh">Pitch Mesh<br><input name="action-taken-check" type="checkbox" value="Informed customer about Unplanned Outage">Informed
                 customer about Unplanned Outage<br><label class="TTRaisedOption" style="display: none;"><input name="action-taken-check" type="checkbox" value="TT escalated">TT escalated</label> <input name="action-taken-check" type="checkbox" value="Solved by NCE Quick Fix">Solved
                 by NCE Quick Fix<br><input name="action-taken-check" type="checkbox" value="Turn On Router">Turn On Router<br><input name="action-taken-check" type="checkbox" value="Turn On Mesh">Turn On Mesh<br><input name="action-taken-check" type="checkbox"
                     value="Turn On ONT">Turn On ONT<br><input name="action-taken-check" type="checkbox" value="Ask Customer to Change the Power Socket">Ask Customer to Change the Power Socket<br><input name="action-taken-check" type="checkbox" value="Enable WLAN">Enable
                 WLAN
-                <br><input name="action-taken-check" type="checkbox" value="new option">New option</div>
-            <br><input name="action-taken-check" type="checkbox" value="Others">Others - Mention the action taken in Advisor Comments.</div>
-
-    </div>
-    <button id="submitbutton" class="button button--warning">Submit</button></div>
+                <br><input name="action-taken-check" type="checkbox" value="Others">Others - Mention the action taken in Advisor Comments.</div>
+        </div>
+        <button id="submitbutton" class="button button--warning">Submit</button></div>
 </div>
 <h2 style="color: #e60000;">5G Slow Speed Issue</h2>
 <table border="1" width="100%">
@@ -396,7 +394,7 @@
         <col style="width: 20%;">
         <col style="width: 30%;"> </colgroup>
     <tbody>
-        <tr style="text-align: center; background-color: #e60000; color: white; font-weight: bold;">
+        <tr style="color: white; background-color: #e60000; font-weight: bold; text-align: center;">
             <td>Probing Questions</td>
             <td>Checkpoints</td>
             <td>Guides</td>
@@ -404,14 +402,15 @@
         </tr>
         <tr id="CxNumber">
             <td class="tdstyle">Enter Customer's MSISDN :</td>
-            <td style="padding: 10px 0px 10px 60px;" colspan="2"><label id="cxnum-label" style="border: 1px solid #ddd; margin-top: 10px; padding: 5px; padding-right: 200px; color: #919191;" for="cxnum">Enter MSISDN here :</label></td>
+            <td style="padding: 10px 0px 10px 60px;" colspan="2"><label id="cxnum-label" style="color: #919191; border: 1px solid #ddd; padding: 5px;" for="cxnum">Enter MSISDN here :</label></td>
             <td>&nbsp;</td>
         </tr>
         <tr id="actdate" style="display: none;">
             <td class="tdstyle">Activation Date (OUI) :</td>
             <td style="text-align: center;"><input id="dateInput" name="actdate" type="date"></td>
             <td>
-                <div id="guide1">:: <a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50fq02cgvkp0xnn56o2b" target="_blank" rel="noopener">How to check Activation Date</a></div>
+                <div id="guide1">::</div>
+                <!-- <div id="guide1">:: <a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50fq02cgvkp0xnn56o2b" target="_blank" rel="noopener">How to check Activation Date</a></div> -->
             </td>
         </tr>
         <tr id="unit" style="display: none;">
@@ -430,17 +429,9 @@
                 <div id="guide_Kid">::</div>
             </td>
         </tr>
-        <tr id="newtext" style="display: none;">
-            <td class="tdstyle">New Text area</td>
-            <!-- <td>Customer</td> -->
-            <td><input id="newtext_input" name="newtext_input" size="75" type="text" placeholder="Enter new text"></td>
-            <td>
-                <div id="guide_newtext">::</div>
-            </td>
-        </tr>
         <tr id="one" style="display: none;">
             <td class="tdstyle">What is the actual customer issue?</td>
-            <td><input name="issue" type="radio" value="Slow Speed">Slow Speed <input name="issue" type="radio" value="Throttling">At Throttling <input name="issue" type="radio" value="New option">New Option</td>
+            <td><input name="issue" type="radio" value="Slow Speed">Slow Speed <input name="issue" type="radio" value="Throttling">At Throttling</td>
             <td>
                 <div id="one_remark">::</div>
             </td>
@@ -507,8 +498,8 @@
             <td>
                 <div id="ten_remark">::</div>
             </td>
-            <td>:: <a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50lx02yavkp0y2pj5dq8" target="_blank" rel="noopener">How to check how many devices are connected to the Network?</a><br>If customer is on low speed plans, educate customer
-                on Bandwidth sharing. <br>Recommended active devices per plan speed:<br>@ 20 mbps - 1 to 5 devices<br>@ 100 mbps - 1 to 10 devices<br>More than 100 mbps - more than 10 devices.</td>
+            <td>:: If customer is on low speed plans, educate customer on Bandwidth sharing. <br>Recommended active devices per plan speed:<br>@ 20 mbps - 1 to 5 devices<br>@ 100 mbps - 1 to 10 devices<br>More than 100 mbps - more than 10 devices.</td>
+            <!-- <td>:: <a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50lx02yavkp0y2pj5dq8" target="_blank" rel="noopener">How to check how many devices are connected to the Network?</a><br>If customer is on low speed plans, educate customer on Bandwidth sharing. <br>Recommended active devices per plan speed:<br>@ 20 mbps - 1 to 5 devices<br>@ 100 mbps - 1 to 10 devices<br>More than 100 mbps - more than 10 devices.</td> -->
         </tr>
         <tr id="three" style="display: none;">
             <td class="tdstyle">What is the wifi frequency band the device is connected to?</td>
@@ -555,16 +546,28 @@
         </tr>
         <tr id="onenine" style="display: none;">
             <td class="tdstyle">Router Model</td>
-            <td><input name="model" type="radio" value="Huawei H112-370/372">Huawei H112-370/372 <a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50l702w0vkp08j5o2hwx" target="_blank" rel="noopener">Click here</a><br><input name="model" type="radio"
-                    value="Huawei N5368X (Indoor)">Huawei N5368X (Indoor)<a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50l502vyvkp0zx6h9jms" target="_blank" rel="noopener">Click here</a><br><input name="model" type="radio" value="OPPO T1A">OPPO
-                T1A
-                <a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50lk02x0vkp0jpevlleb" target="_blank" rel="noopener">Click here</a><br><input name="model" type="radio" value="Inseego FX2000">Inseego FX2000<a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50kg02tsvkp0f0znn6tl"
-                    target="_blank" rel="noopener">Click here</a><br><input name="model" type="radio" value="Nokia FastMile">Nokia FastMile<a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50lb02wevkp0vsbzh5ob" target="_blank" rel="noopener">Click here</a><br>
-                <input name="model" type="radio" value="WA8021V5/OptiXstar K562">WA8021V5/OptiXstar K562<a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50r503h8vkp0s3kc0x9h" target="_blank" rel="noopener">Click here</a><br><input name="model"
-                    type="radio" value="Tozed ZLT X11">Tozed ZLT X11<br>
-                <input name="model" type="radio" value="Huawei AX2">Huawei AX2</td>
+            <td><input name="model" type="radio" value="Huawei H112-370/372">Huawei H112-370/372 (Sprinklr: <a href="https://space-prod16.sprinklr.com/headless/kb-article-readonly/6ad9a8d24449a8f05914ebc9" target="_blank" rel="noopener">Click here</a>Non
+                Care: <a href=" http://localhost:3000/articles/6ad9a8d24449a8f05914ebc9" target="_blank" rel="noopener">Click here</a>)<br>
+
+                <input name="model" type="radio" value="Huawei N5368X (Indoor)">Huawei N5368X (Indoor)(Sprinklr: <a href="https://space-prod16.sprinklr.com/headless/kb-article-readonly/6ad9b9df25855335522c6787" target="_blank" rel="noopener">Click here</a>Non
+                Care: <a href=" http://localhost:3000/articles/6ad9b9df25855335522c6787" target="_blank" rel="noopener">Click here</a>) <br>
+
+                <input name="model" type="radio" value="OPPO T1A">OPPO T1A (Sprinklr: <a href="https://space-prod16.sprinklr.com/headless/kb-article-readonly/6ad9acd74449a8f059153d6b" target="_blank" rel="noopener">Click here</a>Non Care: <a href=" http://localhost:3000/articles/6ad9acd74449a8f059153d6b"
+                    target="_blank" rel="noopener">Click here</a>)<br>
+
+                <input name="model" type="radio" value="Inseego FX2000">Inseego FX2000 (Sprinklr: <a href="https://space-prod16.sprinklr.com/headless/kb-article-readonly/6ad9ace362c90fe26128c227" target="_blank" rel="noopener">Click here</a>Non Care:
+                <a href=" http://localhost:3000/articles/6ad9ace362c90fe26128c227" target="_blank" rel="noopener">Click here</a>)<br>
+
+                <input name="model" type="radio" value="Nokia FastMile">Nokia FastMile (Sprinklr: <a href="https://space-prod16.sprinklr.com/headless/kb-article-readonly/6ad9ab464449a8f059152084" target="_blank" rel="noopener">Click here</a>Non Care:
+                <a href=" http://localhost:3000/articles/6ad9ab464449a8f059152084" target="_blank" rel="noopener">Click here</a>)<br>
+
+                <input name="model" type="radio" value="WA8021V5/OptiXstar K562">WA8021V5/OptiXstar K562 (Sprinklr: <a href="https://space-prod16.sprinklr.com/headless/kb-article-readonly/6ad9a9024449a8f05914f0d5" target="_blank" rel="noopener">Click here</a>Non
+                Care: <a href=" http://localhost:3000/articles/6ad9a9024449a8f05914f0d5" target="_blank" rel="noopener">Click here</a>)<br>
+
+                <input name="model" type="radio" value="Tozed ZLT X11">Tozed ZLT X11<br><input name="model" type="radio" value="Huawei AX2">Huawei AX2</td>
             <td>
-                <div id="onenine_remark">:: Click here for <a href="https://me-next.knowmax.ai/vodafone/articles/cmbrym6t12us3x25uzg7dbwzi" target="_blank" rel="noopener">5G CPE Details and Features</a></div>
+                <div id="onenine_remark">:: 5G CPE Details and Features (Sprinklr: <a href="https://space-prod16.sprinklr.com/headless/kb-article-readonly/6ad8ebf14449a8f059104c4b" target="_blank" rel="noopener">Click here</a>Non Care: <a href=" http://localhost:3000/articles/6ad8ebf14449a8f059104c4b"
+                        target="_blank" rel="noopener">Click here</a>)</div>
             </td>
             <td>:: If the issue is not resolved after restarting, raise TT.</td>
         </tr>
@@ -587,7 +590,7 @@
                 <col style="width: 50%;"> </colgroup>
             <tbody>
                 <tr>
-                    <td style="background-color: #e60000; color: white; text-align: center;" colspan="3"><strong>TT LOV</strong></td>
+                    <td style="color: white; background-color: #e60000; text-align: center;" colspan="3"><strong>TT LOV</strong></td>
                 </tr>
                 <tr>
                     <td style="background-color: #e3e1e1;"><strong>TT Category : </strong></td>
@@ -615,7 +618,7 @@
                 <col style="width: 50%;"> </colgroup>
             <tbody>
                 <tr>
-                    <td style="background-color: #e60000; color: white; text-align: center;" colspan="2"><strong>Result of TS</strong></td>
+                    <td style="color: white; background-color: #e60000; text-align: center;" colspan="2"><strong>Result of TS</strong></td>
                 </tr>
                 <tr id="TID-row">
                     <td style="background-color: #e3e1e1;"><strong>Transaction ID : </strong></td>
@@ -645,12 +648,6 @@
                     <td style="background-color: #e3e1e1;"><strong>Kahramaa ID: </strong></td>
                     <td>
                         <div id="resultKid"></div>
-                    </td>
-                </tr>
-                <tr id="rnewText">
-                    <td style="background-color: #e3e1e1;"><strong>New text </strong></td>
-                    <td>
-                        <div id="resultNewText"></div>
                     </td>
                 </tr>
                 <tr id="rone" style="display: none;">
@@ -771,7 +768,7 @@
                 </tr>
             </tbody>
         </table>
-        <button id="resultcpybtn" style="display: none; padding: 5px; margin-top: 10px;">Copy table</button></div>
+        <button id="resultcpybtn" style="padding: 5px; display: none;">Copy table</button></div>
     <div class="column">&nbsp;</div>
 </div>
 <script>
@@ -961,7 +958,6 @@
                         document.getElementById("actdate").style.display = "";
                         document.getElementById("ractdate").style.display = "";
                         document.getElementById("Kahrmaa").style.display = "";
-                        document.getElementById("newtext").style.display = "";
                         document.getElementById("unit").style.display = "";
                         document.getElementById("TID").innerHTML = "#SS" + lastDigit + time;
                         document.getElementById("VOC").innerHTML = q;
@@ -975,7 +971,6 @@
                         document.getElementById("actdate").style.display = "none";
                         document.getElementById("ractdate").style.display = "none";
                         document.getElementById("Kahrmaa").style.display = "none";
-                        document.getElementById("newtext").style.display = "none";
                         document.getElementById("unit").style.display = "none";
                     }
                 } else {
@@ -1046,13 +1041,6 @@
         document.getElementById("result_reso").innerHTML = "";
         var data = document.getElementById("isolated_Kid").value;
         document.getElementById("resultKid").innerHTML = "" + data;
-    }
-
-    function displaynewtext() {
-        Array.from(document.querySelectorAll('input[name="end-solved"]:checked'), input => input.checked = false);
-        document.getElementById("result_reso").innerHTML = "";
-        var data = document.getElementById("newtext_input").value;
-        document.getElementById("resultNewText").innerHTML = "" + data;
     }
 
     const dateInput = document.getElementById('dateInput');
@@ -1160,7 +1148,7 @@
                 document.getElementById("resultfour").innerHTML = " " + ele[i].value;
                 switch (ele[i].value) {
                     case ("One time requirement"):
-                        document.getElementById("four_remark").innerHTML = ":: Add Internet Pack 500 Add ons.<a target='_blank' href='https://me-next.knowmax.ai/vodafone/articles/cmbrv1cgp2neqx25u25sgvsax'>Click here</a> After adding the add-on, remove the same add-on Else the add on will be recurring.";
+                        document.getElementById("four_remark").innerHTML = ":: Add Internet Pack 500 Add ons.(Sprinklr: <a href='https://space-prod16.sprinklr.com/headless/kb-article-readonly/6ad8dd902585533552260903' target='_blank' rel='noopener'>Click here</a>Non Care: <a href='http://localhost:3000/articles/6ad8dd902585533552260903' target='_blank' rel='noopener'>Click here</a>) After adding the add-on, remove the same add-on Else the add on will be recurring.";
                         document.getElementById("six").style.display = "";
                         document.getElementById("rsix").style.display = "";
                         document.getElementById("six_remark").innerHTML = ":: Copy the Result of TS below and paste in activity.";
@@ -1675,9 +1663,6 @@
         document.querySelectorAll('[name="isolated_Kid"]').forEach(el => {
             el.addEventListener("input", displayisolatedKid);
         });
-        document.querySelectorAll('[name="newtext_input"]').forEach(el => {
-            el.addEventListener("input", displaynewtext);
-        });
 
         document.querySelectorAll('[name="issue"]').forEach(el => {
             el.addEventListener("click", displayissue);
@@ -1823,4 +1808,5 @@
 <script type="text/javascript" src="https://me-integration.knowmax.ai/assets/vendors/search/1.0.0/search.js"></script>
 <p>
     <link href="https://me-integration.knowmax.ai/serve/vodafone/vodafone/vodafone.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://me-integration.knowmax.ai/serve/vodafone/vodafone/UI.css">
 </p>
