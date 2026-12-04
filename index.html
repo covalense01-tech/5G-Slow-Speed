@@ -1,0 +1,1826 @@
+<p>
+    <link href="https://saasbuck.s3.us-east-2.amazonaws.com/Vodafoneqatar_Article_s3/vodafonefont.css" rel="stylesheet">
+</p>
+<style>
+    #submit-button,
+    #submitbutton {
+        padding: 8px 12px;
+        border: 1px solid #ff0000;
+        border-radius: 3px;
+        background: #00bb00;
+        color: #fff;
+        cursor: pointer;
+        text-transform: uppercase;
+    }
+    
+    #halt-button,
+    #halt-submit-button {
+        padding: 8px 12px;
+        border: 1px solid #000000;
+        border-radius: 3px;
+        background: #ff0000;
+        color: #fff;
+        cursor: pointer;
+        text-transform: uppercase;
+    }
+    
+    #halt-reason {
+        font-size: 16px;
+        margin-bottom: 5px;
+        margin-top: 5px;
+        width: 400px;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+    }
+    
+    .popup {
+        visibility: hidden;
+        transition: visibility 0ms linear 0.3s;
+    }
+    
+    .popup--visible {
+        visibility: visible;
+        transition: visibility 0ms;
+    }
+    
+    .popup__background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 10000;
+        height: 100%;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+    }
+    
+    .popup--visible .popup__background {
+        opacity: 1;
+    }
+    /* .popup__content {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            z-index: 10001;
+            min-width: 400px;
+            padding: 25px 50px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            text-align: center;
+            -webkit-animation: hide-popup 0.3s forwards;
+                    animation: hide-popup 0.3s forwards;
+        }
+        .popup--visible .popup__content {
+            -webkit-animation: show-popup 0.3s forwards;
+            animation: show-popup 0.3s forwards;
+        } */
+    
+    .popup__content {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        z-index: 10001;
+        min-width: 400px;
+        padding: 25px 50px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+        text-align: center;
+        transform: translate(-50%, -50%);
+        -webkit-animation: hide-popup 0.3s forwards;
+        animation: hide-popup 0.3s forwards;
+    }
+    
+    .popup--visible .popup__content {
+        -webkit-animation: show-popup 0.3s forwards;
+        animation: show-popup 0.3s forwards;
+    }
+    
+    .popup__close-button {
+        position: absolute;
+        top: 5px;
+        right: 10px;
+        background: transparent;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: #000000;
+    }
+    
+    .popup--icon .popup__content {
+        padding-top: 130px;
+    }
+    
+    .popup--icon .popup__content:before,
+    .popup--icon .popup__content:after {
+        position: absolute;
+        top: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: block;
+        height: 90px;
+        width: 90px;
+    }
+    /* .popup--icon .popup__content:before {
+            content: "";
+            border: 3px solid currentColor;
+            border-radius: 50%;
+            transform: translateX(-50%) scale(1, 0);
+            opacity: 0;
+        } */
+    /* .popup--icon .popup__content:after {
+            content: "\2713";
+            line-height: 90px;
+            font-size: 45px;
+            transform: translateX(-50%) scale(0);
+            opacity: 0;
+        } */
+    
+    .popup--visible.popup--icon .popup__content:before {
+        -webkit-animation: show-icon-cirlce 0.3s forwards 0.15s;
+        animation: show-icon-cirlce 0.3s forwards 0.15s;
+    }
+    
+    .popup--visible.popup--icon .popup__content:after {
+        -webkit-animation: show-icon 0.3s forwards 0.3s;
+        animation: show-icon 0.3s forwards 0.3s;
+    }
+    
+    .popup--icon .popup__content:before {
+        content: "";
+        border: 3px solid currentColor;
+        border-radius: 50%;
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+    
+    .popup--icon .popup__content:after {
+        content: "?";
+        line-height: 90px;
+        font-size: 45px;
+        transform: translateX(-50%) scale(1);
+        /* Change scale to 1 */
+        opacity: 1;
+        /* Change opacity to 1 */
+    }
+    
+    .-question.popup--icon .popup__content:before {
+        border-color: #ff0000;
+    }
+    
+    .-question.popup--icon .popup__content:after {
+        content: "?";
+        color: #ff0000;
+    }
+    
+    .-resolution.popup--icon .popup__content:before {
+        border-color: #00ff37;
+    }
+    
+    .-resolution.popup--icon .popup__content:after {
+        content: "\2713";
+        color: #00ff37;
+    }
+    
+    .popup__content__title {
+        margin-bottom: 10px;
+        font-size: 28px;
+        font-weight: 100;
+    }
+    
+    @-webkit-keyframes show-popup {
+        0% {
+            transform: translate(-50%, -50%) scale(0.7);
+            opacity: 0;
+        }
+        45% {
+            transform: translate(-50%, -50%) scale(1.05);
+            opacity: 1;
+        }
+        80% {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+        100% {
+            transform: translate(-50%, -50%) scale(1);
+        }
+    }
+    
+    @keyframes show-popup {
+        0% {
+            transform: translate(-50%, -50%) scale(0.7);
+            opacity: 0;
+        }
+        45% {
+            transform: translate(-50%, -50%) scale(1.05);
+            opacity: 1;
+        }
+        80% {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+        100% {
+            transform: translate(-50%, -50%) scale(1);
+        }
+    }
+    
+    @-webkit-keyframes hide-popup {
+        0% {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: translate(-50%, -50%) scale(0.5);
+            opacity: 0;
+        }
+    }
+    
+    @keyframes hide-popup {
+        0% {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: translate(-50%, -50%) scale(0.5);
+            opacity: 0;
+        }
+    }
+    
+    @-webkit-keyframes show-icon {
+        0% {
+            transform: translateX(-50%) scale(0);
+            opacity: 0;
+        }
+        100% {
+            transform: translateX(-50%) scale(1);
+            opacity: 1;
+        }
+    }
+    
+    @keyframes show-icon {
+        0% {
+            transform: translateX(-50%) scale(0);
+            opacity: 0;
+        }
+        100% {
+            transform: translateX(-50%) scale(1);
+            opacity: 1;
+        }
+    }
+    
+    @-webkit-keyframes show-icon-cirlce {
+        0% {
+            transform: translateX(-50%) scale(1, 0);
+            opacity: 0;
+        }
+        100% {
+            transform: translateX(-50%) scale(1, 1);
+            opacity: 1;
+        }
+    }
+    
+    @keyframes show-icon-cirlce {
+        0% {
+            transform: translateX(-50%) scale(1, 0);
+            opacity: 0;
+        }
+        100% {
+            transform: translateX(-50%) scale(1, 1);
+            opacity: 1;
+        }
+    }
+    
+    .tdstyle {
+        background-color: #e3e1e1;
+        font-weight: bold;
+    }
+    
+    .spc div {
+        margin: 5px 0px 5px 0px;
+    }
+    
+    .button {
+        background-color: white;
+        color: black;
+        border: 2px solid #e60000;
+    }
+    
+    .button:hover {
+        background-color: #e60000;
+        color: white;
+    }
+    
+    .row {
+        display: flex;
+    }
+    
+    .column {
+        flex: 50%;
+    }
+    
+    .checkbox-container {
+        display: flex;
+        justify-content: flex-start;
+    }
+    
+    .checkbox-column {
+        flex: 1;
+        padding: 10px;
+        text-align: left;
+    }
+    
+    .checkbox-column label {
+        display: block;
+        margin-bottom: 5px;
+    }
+    
+    #query,
+    #MSISDN {
+        margin-bottom: 10px;
+        width: 90%;
+        /* Adds space below each input field */
+    }
+</style>
+<div id="popup" class="popup popup--icon -question js_question-popup">
+    <div class="popup__background">&nbsp;</div>
+    <div class="popup__content"><button id="close-button" class="popup__close-button">&times;</button>
+        <h3 class="popup__content__title">Enter Customer MSISDN</h3>
+        <h4 id="warn" style="color: #e60000; display: none;">*Need Customer MSISDN to start the TS.</h4>
+        <input id="query" type="text" placeholder="Enter Customer VOC"><br><input id="MSISDN" type="text" value="974" placeholder="Enter MSISDN"><br><button id="submit-button" class="button button--warning">Continue</button> <button id="halt-button" class="button button--warning">Halt TS</button>
+        <div id="halt-div" style="display: none;">
+            <h4 id="warn3" style="color: #e60000; display: none;">*Select Halt Reason.</h4>
+            <select id="halt-reason" name="halt-reason-list">
+<option value="- - - ">- - -</option>
+<option value="Customer is not available for TS">Customer is not available for TS</option>
+<option value="Customer is outside the house / No Access to Router">Customer is outside the house / No Access to Router</option>
+<option value="Customer is unable to follow to TS">Customer is unable to follow to TS</option>
+<option value="Drop Call">Drop Call</option>
+<option value="Drop Chat">Drop Chat</option>
+<option value="Esclate on Existing Complaint">Esclate on Existing Complaint</option>
+<option value="Follow Up on Complaint">Follow Up on Complaint</option>
+<option value="Follow Up on Missed call from FST">Follow Up on Missed call from FST</option>
+<option value="Re-Open TT">Re-Open TT</option>
+</select><button id="halt-submit-button" class="button button--Success">Submit</button></div>
+    </div>
+</div>
+<div id="resolution-popup" class="popup popup--icon -resolution js_resolution-popup">
+    <div class="popup__background">&nbsp;</div>
+    <div class="popup__content"><button id="closebutton" class="popup__close-button">&times;</button>
+        <h3 class="popup__content__title">Action Taken</h3>
+        <h4 id="warn2" style="color: #e60000; display: none;">*Resolution Provided is Mandatory.</h4>
+        <div class="checkbox-container">
+            <div class="checkbox-column"><label class="TTRaisedOption" style="display: none;"><input name="action-taken-check" type="checkbox" value="TT Raised">TT Raised</label> <input name="action-taken-check" type="checkbox" value="Restart the Router/CPE">Restart the Router/CPE<br>
+                <input name="action-taken-check" type="checkbox" value="Restart the ONT">Restart the ONT<br><input name="action-taken-check" type="checkbox" value="Restart STB">Restart STB<br><input name="action-taken-check" type="checkbox" value="Restart Customer Device">Restart
+                Customer Device<br><input name="action-taken-check" type="checkbox" value="Restart Mesh">Restart Mesh<br><input name="action-taken-check" type="checkbox" value="Reconfigured login credentials">Reconfigured login credentials <br>
+                <input name="action-taken-check" type="checkbox" value="Reset and Reconfigured Router/CPE">Reset and Reconfigured Router/CPE<br><input name="action-taken-check" type="checkbox" value="Reset and Reconfigured Mesh">Reset and Reconfigured
+                Mesh
+                <br><input name="action-taken-check" type="checkbox" value="Reset and Reconfigured STB">Reset and Reconfigured STB<br><input name="action-taken-check" type="checkbox" value="Advised to Pay">Advised to Pay<br><input name="action-taken-check"
+                    type="checkbox" value="Advised to contact device support center">Advised to contact device support center</div>
+            <div class="checkbox-column"><input name="action-taken-check" type="checkbox" value="Educated the customer">Educated the customer<br><input name="action-taken-check" type="checkbox" value="Pitch Mesh">Pitch Mesh<br><input name="action-taken-check" type="checkbox" value="Informed customer about Unplanned Outage">Informed
+                customer about Unplanned Outage<br><label class="TTRaisedOption" style="display: none;"><input name="action-taken-check" type="checkbox" value="TT escalated">TT escalated</label> <input name="action-taken-check" type="checkbox" value="Solved by NCE Quick Fix">Solved
+                by NCE Quick Fix<br><input name="action-taken-check" type="checkbox" value="Turn On Router">Turn On Router<br><input name="action-taken-check" type="checkbox" value="Turn On Mesh">Turn On Mesh<br><input name="action-taken-check" type="checkbox"
+                    value="Turn On ONT">Turn On ONT<br><input name="action-taken-check" type="checkbox" value="Ask Customer to Change the Power Socket">Ask Customer to Change the Power Socket<br><input name="action-taken-check" type="checkbox" value="Enable WLAN">Enable
+                WLAN
+                <br><input name="action-taken-check" type="checkbox" value="new option">New option</div>
+            <br><input name="action-taken-check" type="checkbox" value="Others">Others - Mention the action taken in Advisor Comments.</div>
+
+    </div>
+    <button id="submitbutton" class="button button--warning">Submit</button></div>
+</div>
+<h2 style="color: #e60000;">5G Slow Speed Issue</h2>
+<table border="1" width="100%">
+    <colgroup>
+        <col style="width: 25%;">
+        <col style="width: 25%;">
+        <col style="width: 20%;">
+        <col style="width: 30%;"> </colgroup>
+    <tbody>
+        <tr style="text-align: center; background-color: #e60000; color: white; font-weight: bold;">
+            <td>Probing Questions</td>
+            <td>Checkpoints</td>
+            <td>Guides</td>
+            <td>Remarks</td>
+        </tr>
+        <tr id="CxNumber">
+            <td class="tdstyle">Enter Customer's MSISDN :</td>
+            <td style="padding: 10px 0px 10px 60px;" colspan="2"><label id="cxnum-label" style="border: 1px solid #ddd; margin-top: 10px; padding: 5px; padding-right: 200px; color: #919191;" for="cxnum">Enter MSISDN here :</label></td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr id="actdate" style="display: none;">
+            <td class="tdstyle">Activation Date (OUI) :</td>
+            <td style="text-align: center;"><input id="dateInput" name="actdate" type="date"></td>
+            <td>
+                <div id="guide1">:: <a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50fq02cgvkp0xnn56o2b" target="_blank" rel="noopener">How to check Activation Date</a></div>
+            </td>
+        </tr>
+        <tr id="unit" style="display: none;">
+            <td class="tdstyle">Unit Number (Zone/Street/Address/Unit number):</td>
+            <!-- <td>Customer</td> -->
+            <td><input id="isolated_unit" name="isolated_unit" size="75" type="text" placeholder="Enter the Unit Number"></td>
+            <td>
+                <div id="guide_unit">::</div>
+            </td>
+        </tr>
+        <tr id="Kahrmaa" style="display: none;">
+            <td class="tdstyle">Kahramaa ID:</td>
+            <!-- <td>Customer</td> -->
+            <td><input id="isolated_Kid" name="isolated_Kid" size="75" type="text" placeholder="Enter Kahramaa ID"></td>
+            <td>
+                <div id="guide_Kid">::</div>
+            </td>
+        </tr>
+        <tr id="newtext" style="display: none;">
+            <td class="tdstyle">New Text area</td>
+            <!-- <td>Customer</td> -->
+            <td><input id="newtext_input" name="newtext_input" size="75" type="text" placeholder="Enter new text"></td>
+            <td>
+                <div id="guide_newtext">::</div>
+            </td>
+        </tr>
+        <tr id="one" style="display: none;">
+            <td class="tdstyle">What is the actual customer issue?</td>
+            <td><input name="issue" type="radio" value="Slow Speed">Slow Speed <input name="issue" type="radio" value="Throttling">At Throttling <input name="issue" type="radio" value="New option">New Option</td>
+            <td>
+                <div id="one_remark">::</div>
+            </td>
+            <td>
+                <ul>
+                    <li>Check Surepay for the local data remaining balance.</li>
+                    <li>FUP for classic plan is 1TB</li>
+                    <li>FUP for premium plan is 2TB</li>
+                    <li>Throttling Speed is 1Mbps.</li>
+                    <li>Throttling Speed is triggered when FUP is reached.</li>
+                </ul>
+            </td>
+        </tr>
+        <tr id="four" style="display: none;">
+            <td class="tdstyle">Requirement for Additional Data ?</td>
+            <td><input name="res" type="radio" value="One time requirement">One time requirement <input name="res" type="radio" value="Recurring requirement">Recurring requirement</td>
+            <td>
+                <div id="four_remark">::</div>
+            </td>
+            <td>::</td>
+        </tr>
+        <tr id="five" style="display: none;">
+            <td class="tdstyle">Is there any Public note/ Planned Outage/ Unplanned Outage ?</td>
+            <td><input name="available" type="radio" value="Yes">Yes <input name="available" type="radio" value="No">No</td>
+            <td>
+                <div id="five_remark">::</div>
+            </td>
+            <td>:: If the customer complaints outside the Outage window, treat that as BAU.</td>
+        </tr>
+        <tr id="oneone" style="display: none;">
+            <td class="tdstyle">Is the customer's plan configured correctly in SurePay View?</td>
+            <td><input name="config" type="radio" value="Yes">Yes <input name="config" type="radio" value="No">No</td>
+            <td>
+                <div id="oneone_remark">::</div>
+            </td>
+            <td>
+                <p>::</p>
+            </td>
+        </tr>
+        <tr id="two" style="display: none;">
+            <td class="tdstyle">Is it single device or Multiple device issue?</td>
+            <td><input name="count" type="radio" value="Single">Single <input name="count" type="radio" value="Multiple">Multiple</td>
+            <td>
+                <div id="two_remark">::</div>
+            </td>
+            <td>
+                <p>:: Request the customer</p>
+                <ul>
+                    <li>to restart the device.</li>
+                    <li>to check if the device is connected to vodafone Wifi.</li>
+                </ul>
+                <p>In order to experience 100Mbps Speed and above, the customer device must have the following specification at the minimum :</p>
+                <ul>
+                    <li>Preferred Wifi Standard Compliance: Wi-Fi 802.11 ac/ax/6/6e</li>
+                    <li>Mobile devices WLAN specification can be checked from <a href="https://www.gsmarena.com/" target="_blank" rel="noopener">GSMArena.com.</a></li>
+                    <li>Other important specifications: Preferred Wifi Channel: 160 Mhz Minimum No of antenna: 2x2 MiMo</li>
+                </ul>
+                <p>&nbsp;</p>
+            </td>
+        </tr>
+        <tr id="ten" style="display: none;">
+            <td class="tdstyle">Is the number of devices connected exceed the recommended limit ?</td>
+            <td><input name="limit" type="radio" value="Yes">Yes <input name="limit" type="radio" value="No">No <br><input id="multi_no" style="display: none;" name="limit" size="30" type="text" placeholder="Enter the number of devices"></td>
+            <td>
+                <div id="ten_remark">::</div>
+            </td>
+            <td>:: <a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50lx02yavkp0y2pj5dq8" target="_blank" rel="noopener">How to check how many devices are connected to the Network?</a><br>If customer is on low speed plans, educate customer
+                on Bandwidth sharing. <br>Recommended active devices per plan speed:<br>@ 20 mbps - 1 to 5 devices<br>@ 100 mbps - 1 to 10 devices<br>More than 100 mbps - more than 10 devices.</td>
+        </tr>
+        <tr id="three" style="display: none;">
+            <td class="tdstyle">What is the wifi frequency band the device is connected to?</td>
+            <td><input name="bandwith" type="radio" value="5G">5G <input name="bandwith" type="radio" value="2.4G">2.4G</td>
+            <td>
+                <div id="three_remark">::</div>
+            </td>
+            <td>::</td>
+        </tr>
+        <tr id="onethree" style="display: none;">
+            <td class="tdstyle">Speed check</td>
+            <td><input name="speedcheck" type="radio" value="&lt;50 Mbps"> &lt;50 Mbps <input name="speedcheck" type="radio" value="&gt;50 Mbps"> &gt;50 Mbps</td>
+            <td>
+                <div id="onethree_remark">::</div>
+            </td>
+            <td>
+                <p>:: Make sure the customer is not using VPN while speed check.<br>Ask the customer to check the internet speed using <a href="https://www.speedtest.net/" target="_blank" rel="noopener">OOKLA Speed Test</a><br><strong>NOTE : </strong>Advice
+                    the Customer to Run the test only once as this procress will consumer more data (ONLY FOR 5G).</p>
+            </td>
+        </tr>
+        <tr id="seven" style="display: none;">
+            <td class="tdstyle">Issue in specific location?</td>
+            <td><input name="specific_location" type="radio" value="Yes">Yes <input name="specific_location" type="radio" value="No">No</td>
+            <td>
+                <div id="seven_remark">::</div>
+            </td>
+            <td>::</td>
+        </tr>
+        <tr id="eight" style="display: none;">
+            <td class="tdstyle">Has Customer done Home Move without informing Vodafone ?</td>
+            <td><input name="loc_changed" type="radio" value="Yes">Yes <input name="loc_changed" type="radio" value="No">No</td>
+            <td>
+                <div id="eight_remark">::</div>
+            </td>
+            <td>::</td>
+        </tr>
+        <tr id="nine" style="display: none;">
+            <td class="tdstyle">Issue is specific to Website/ Application/ Game ?</td>
+            <td><input name="spec" type="radio" value="Yes">Yes <input name="spec" type="radio" value="No">No</td>
+            <td>
+                <div id="nine_remark">::</div>
+            </td>
+            <td>::</td>
+        </tr>
+        <tr id="onenine" style="display: none;">
+            <td class="tdstyle">Router Model</td>
+            <td><input name="model" type="radio" value="Huawei H112-370/372">Huawei H112-370/372 <a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50l702w0vkp08j5o2hwx" target="_blank" rel="noopener">Click here</a><br><input name="model" type="radio"
+                    value="Huawei N5368X (Indoor)">Huawei N5368X (Indoor)<a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50l502vyvkp0zx6h9jms" target="_blank" rel="noopener">Click here</a><br><input name="model" type="radio" value="OPPO T1A">OPPO
+                T1A
+                <a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50lk02x0vkp0jpevlleb" target="_blank" rel="noopener">Click here</a><br><input name="model" type="radio" value="Inseego FX2000">Inseego FX2000<a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50kg02tsvkp0f0znn6tl"
+                    target="_blank" rel="noopener">Click here</a><br><input name="model" type="radio" value="Nokia FastMile">Nokia FastMile<a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50lb02wevkp0vsbzh5ob" target="_blank" rel="noopener">Click here</a><br>
+                <input name="model" type="radio" value="WA8021V5/OptiXstar K562">WA8021V5/OptiXstar K562<a href="https://me-next.knowmax.ai/vodafone/picture-guide/cmbqk50r503h8vkp0s3kc0x9h" target="_blank" rel="noopener">Click here</a><br><input name="model"
+                    type="radio" value="Tozed ZLT X11">Tozed ZLT X11<br>
+                <input name="model" type="radio" value="Huawei AX2">Huawei AX2</td>
+            <td>
+                <div id="onenine_remark">:: Click here for <a href="https://me-next.knowmax.ai/vodafone/articles/cmbrym6t12us3x25uzg7dbwzi" target="_blank" rel="noopener">5G CPE Details and Features</a></div>
+            </td>
+            <td>:: If the issue is not resolved after restarting, raise TT.</td>
+        </tr>
+        <tr id="six" style="display: none;">
+            <td class="tdstyle">Issue Resolved ?</td>
+            <td><input name="resolved" type="radio" value="Yes">Yes <input name="resolved" type="radio" value="No">No</td>
+            <td>
+                <div id="six_remark">::</div>
+            </td>
+            <td>::</td>
+        </tr>
+    </tbody>
+</table>
+<p><br><input class="button" style="padding: 5px 20px 5px 20px; border-radius: 10px;" name="Reset" type="button" value="Reset"> <br><br></p>
+<div class="row">
+    <div class="column">
+        <table id="ttlov" style="display: none;" border="1">
+            <colgroup>
+                <col style="width: 50%;">
+                <col style="width: 50%;"> </colgroup>
+            <tbody>
+                <tr>
+                    <td style="background-color: #e60000; color: white; text-align: center;" colspan="3"><strong>TT LOV</strong></td>
+                </tr>
+                <tr>
+                    <td style="background-color: #e3e1e1;"><strong>TT Category : </strong></td>
+                    <td>Fixed QA</td>
+                </tr>
+                <tr>
+                    <td style="background-color: #e3e1e1;"><strong>Area : </strong></td>
+                    <td>5G Consumer Technical Support</td>
+                </tr>
+                <tr>
+                    <td style="background-color: #e3e1e1;"><strong>Sub-Area : </strong></td>
+                    <td>Slow Speed Issue</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="column">&nbsp;</div>
+</div>
+<p><br><br></p>
+<div class="row">
+    <div class="column">
+        <table id="res" style="display: none;" border="1">
+            <colgroup>
+                <col style="width: 50%;">
+                <col style="width: 50%;"> </colgroup>
+            <tbody>
+                <tr>
+                    <td style="background-color: #e60000; color: white; text-align: center;" colspan="2"><strong>Result of TS</strong></td>
+                </tr>
+                <tr id="TID-row">
+                    <td style="background-color: #e3e1e1;"><strong>Transaction ID : </strong></td>
+                    <td>
+                        <div id="TID"></div>
+                    </td>
+                </tr>
+                <tr id="VOC-row">
+                    <td style="background-color: #e3e1e1;"><strong>VOC : </strong></td>
+                    <td>
+                        <div id="VOC"></div>
+                    </td>
+                </tr>
+                <tr id="ractdate" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Activation date: </strong></td>
+                    <td>
+                        <div id="resultactdate"></div>
+                    </td>
+                </tr>
+                <tr id="runit">
+                    <td style="background-color: #e3e1e1;"><strong>Unit Number (Zone/Street/Address/Unit number): </strong></td>
+                    <td>
+                        <div id="resultunit"></div>
+                    </td>
+                </tr>
+                <tr id="rKid">
+                    <td style="background-color: #e3e1e1;"><strong>Kahramaa ID: </strong></td>
+                    <td>
+                        <div id="resultKid"></div>
+                    </td>
+                </tr>
+                <tr id="rnewText">
+                    <td style="background-color: #e3e1e1;"><strong>New text </strong></td>
+                    <td>
+                        <div id="resultNewText"></div>
+                    </td>
+                </tr>
+                <tr id="rone" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Type of Issue : </strong></td>
+                    <td>
+                        <div id="resultone"></div>
+                    </td>
+                </tr>
+                <tr id="rfour" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Customer asked for : </strong></td>
+                    <td>
+                        <div id="resultfour"></div>
+                    </td>
+                </tr>
+                <tr id="rfive" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Public note/ Planned Outage/ Unplanned Outage :</strong></td>
+                    <td>
+                        <div id="resultfive"></div>
+                    </td>
+                </tr>
+                <tr id="roneone" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Surepay Plan configuration correctly: </strong></td>
+                    <td>
+                        <div id="resultoneone"></div>
+                    </td>
+                </tr>
+                <tr id="rtwo" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Number of Devices : </strong></td>
+                    <td>
+                        <div id="resulttwo"></div>
+                    </td>
+                </tr>
+                <tr id="rten" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Is the no.of devices exceeded the limit ? : </strong></td>
+                    <td>
+                        <div id="resultten"></div>
+                    </td>
+                </tr>
+                <tr id="rthree" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Wifi Frequency : </strong></td>
+                    <td>
+                        <div id="resultthree"></div>
+                    </td>
+                </tr>
+                <tr id="ronethree" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Speed Check: </strong></td>
+                    <td>
+                        <div id="resultonethree"></div>
+                    </td>
+                </tr>
+                <tr id="rseven" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Issue in specific location : </strong></td>
+                    <td>
+                        <div id="resultseven"></div>
+                    </td>
+                </tr>
+                <tr id="reight" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Has done home move without informing vodafone : </strong></td>
+                    <td>
+                        <div id="resulteight"></div>
+                    </td>
+                </tr>
+                <tr id="rnine" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Issue in specific Website/Application/Game : </strong></td>
+                    <td>
+                        <div id="resultnine"></div>
+                    </td>
+                </tr>
+                <tr id="ronenine" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Router Model : </strong></td>
+                    <td>
+                        <div id="resultonenine"></div>
+                    </td>
+                </tr>
+                <tr id="rsix" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Issue Resolved? : </strong></td>
+                    <td>
+                        <div id="resultsix"></div>
+                    </td>
+                </tr>
+                <tr id="resolutionarea" style="display: none;">
+                    <td class="tdstyle">Action Taken :</td>
+                    <td>
+                        <div id="result_reso"></div>
+                    </td>
+                </tr>
+                <tr class="ttdes">
+                    <td style="background-color: #e3e1e1;"><strong>MSISDN : </strong></td>
+                    <td><input id="des-MSISDN" disabled="disabled" name="MSISDN" size="75" type="text" placeholder="Enter MSISDN"></td>
+                </tr>
+                <tr class="ttdes">
+                    <td style="background-color: #e3e1e1;"><strong>Calling Number : </strong></td>
+                    <td><input id="CN" name="CN" size="75" type="text" placeholder="Enter Calling Number"></td>
+                </tr>
+                <tr class="ttdesTT" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Alternative Calling Number : </strong></td>
+                    <td><input id="ACN" name="ACN" size="75" type="text" placeholder="Enter Alternative Calling Number"></td>
+                </tr>
+                <tr class="ttdesTT" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Customer Address : </strong></td>
+                    <td><input id="Address" name="Address" size="75" type="text" placeholder="Enter Customer Address (Just confirm data from OUI) "></td>
+                </tr>
+                <tr class="ttdes">
+                    <td style="background-color: #e3e1e1;"><strong>Problem Start Date : </strong></td>
+                    <td><input id="PSD" name="PSD" type="date"></td>
+                </tr>
+                <tr class="ttdes">
+                    <td style="background-color: #e3e1e1;"><strong>Date and time the Problem was last experienced : </strong></td>
+                    <td><input id="DLE" name="DLE" type="date"></td>
+                </tr>
+                <tr class="ttdes">
+                    <td style="background-color: #e3e1e1;"><strong>Advisor Comment : </strong></td>
+                    <td><input id="Comment" name="Comment" size="75" type="text" placeholder="Enter Advisor Comment: "></td>
+                </tr>
+                <tr class="ttdesTT" style="display: none;">
+                    <td style="background-color: #e3e1e1;"><strong>Preferred Time of Callback : </strong></td>
+                    <td><input id="CallBack" name="CallBack" size="75" type="datetime-local" placeholder="Enter Preferred Time of Callback: "></td>
+                </tr>
+            </tbody>
+        </table>
+        <button id="resultcpybtn" style="display: none; padding: 5px; margin-top: 10px;">Copy table</button></div>
+    <div class="column">&nbsp;</div>
+</div>
+<script>
+    var input = document.getElementById("MSISDN");
+    input.addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            document.getElementById("submit-button").click();
+        }
+    });
+    input.addEventListener("keyup", function(event) {
+        if (event.key == "Escape") {
+            event.preventDefault();
+            document.getElementById("close-button").click();
+        }
+    });
+
+    var input2 = document.getElementById("query");
+    input2.addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            document.getElementById("submit-button").click();
+        }
+    });
+    input2.addEventListener("keyup", function(event) {
+        if (event.key == "Escape") {
+            event.preventDefault();
+            document.getElementById("close-button").click();
+        }
+    });
+
+    function TTClassVisible() {
+        var elements = document.getElementsByClassName("ttdesTT");
+        for (var i = 0; i < elements.length; i++) {
+            elements[i].style.display = "";
+        }
+        var ele2 = document.getElementsByClassName("TTRaisedOption");
+        for (var j = 0; j < ele2.length; j++) {
+            ele2[j].style.display = "";
+        }
+    }
+
+    function TTClassHide() {
+        var elements = document.getElementsByClassName("ttdesTT");
+        for (var i = 0; i < elements.length; i++) {
+            elements[i].style.display = "none";
+        }
+        var ele2 = document.getElementsByClassName("TTRaisedOption");
+        for (var j = 0; j < ele2.length; j++) {
+            ele2[j].style.display = "none";
+        }
+    }
+
+    document.getElementById('cxnum-label').addEventListener('click', () => {
+        const popup = document.querySelector('.js_question-popup');
+        popup.classList.add('popup--visible');
+        document.getElementById("MSISDN").setSelectionRange(3, 3);
+    });
+
+    function ResolutionPopupFunction() {
+        const popup = document.querySelector('.js_resolution-popup');
+        popup.classList.add('popup--visible');
+    }
+
+    document.getElementById('halt-button').addEventListener('click', () => {
+        document.getElementById("halt-div").style.display = "";
+    });
+
+    document.getElementById('close-button').addEventListener('click', () => {
+        const popup = document.querySelector('.js_question-popup');
+        popup.classList.remove('popup--visible');
+        document.getElementById("warn").style.display = "none";
+
+    });
+
+    document.getElementById('closebutton').addEventListener('click', () => {
+        const popup = document.querySelector('.js_resolution-popup');
+        popup.classList.remove('popup--visible');
+        document.getElementById("resolutionarea").style.display = "none";
+        document.getElementById("warn2").style.display = "none";
+        document.getElementById("resolutionarea").style.display = "none";
+        document.getElementById("resultsix").innerHTML = "";
+        document.getElementById("ttlov").style.display = "none";
+        Array.from(document.querySelectorAll('input[name="resolved"]:checked'), input => input.checked = false);
+    });
+
+    document.getElementById('submitbutton').addEventListener('click', () => {
+        var anyChecked = false;
+        document.getElementById("resolutionarea").style.display = "";
+        let checkboxes = document.getElementsByName('action-taken-check');
+        let action_taken_values = "";
+        for (var i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i].checked) {
+                anyChecked = true;
+                action_taken_values += checkboxes[i].value + " ,";
+            }
+        }
+        if (anyChecked) {
+            document.getElementById("warn2").style.display = "";
+            document.getElementById("result_reso").innerHTML = action_taken_values;
+            const popup = document.querySelector('.js_resolution-popup');
+            if (popup) {
+                popup.classList.remove('popup--visible');
+                document.getElementById("warn2").style.display = "none";
+            }
+        } else {
+            document.getElementById("warn2").style.display = "";
+            Array.from(document.querySelectorAll('input[name="end-solved"]:checked'), input => input.checked = false);
+            document.getElementById("result_reso").innerHTML = "";
+        }
+    });
+
+    document.getElementById('halt-submit-button').addEventListener('click', () => {
+        var nums = document.getElementById("MSISDN").value;
+        var q = document.getElementById("query").value;
+        var e = document.getElementById("halt-reason");
+        var values = e.options[e.selectedIndex].value;
+        if (values == "- - -") {
+            document.getElementById("warn3").style.display = "none";
+        } else {
+            document.getElementById("warn3").style.display = "";
+        }
+        if (nums.length > 0) {
+            if (nums.length == 11) {
+                if (nums.slice(0, 3) == "974") {
+                    if (q.length > 0) {
+                        document.getElementById("cxnum-label").textContent = nums;
+                        document.getElementById("des-MSISDN").innerHTML = nums;
+                        document.getElementById("warn").style.display = "none";
+                        const popup = document.querySelector('.js_question-popup');
+                        popup.classList.remove('popup--visible');
+                        var lastChar = nums.slice(-4);
+                        var lastDigit = lastChar;
+                        let now = new Date();
+                        let hours = now.getHours().toString();
+                        let minutes = now.getMinutes().toString();
+                        let seconds = now.getSeconds().toString();
+                        let time = hours + minutes + seconds;
+                        document.getElementById("TID").innerHTML = "#SS" + lastDigit + time;
+                        document.getElementById("VOC").innerHTML = q;
+                        document.getElementById("ttlov").style.display = "";
+                        document.getElementById("res").style.display = "";
+                        document.getElementById("resultcpybtn").style.display = "";
+                    } else {
+                        document.getElementById("warn").style.display = "";
+                        document.getElementById("warn").innerHTML = "*Enter the customer Issue.";
+                        document.getElementById("one").style.display = "none";
+                    }
+                } else {
+                    document.getElementById("warn").style.display = "";
+                    document.getElementById("warn").innerHTML = "*Enter a Vodafone Number.";
+                }
+            } else {
+                document.getElementById("warn").style.display = "";
+                document.getElementById("warn").innerHTML = "*Enter a Valid Number.";
+            }
+        } else {
+            document.getElementById("warn").style.display = "";
+            document.getElementById("warn").innerHTML = "*Need Customer MSISDN to start the TS.";
+        }
+        const options = document.querySelector('.js_options');
+        if (options) {
+            options.classList.add('options--visible');
+        }
+    });
+
+    document.getElementById('submit-button').addEventListener('click', () => {
+        var nums = document.getElementById("MSISDN").value;
+        var q = document.getElementById("query").value;
+        if (nums.length > 0) {
+            if (nums.length == 11) {
+                if (nums.slice(0, 3) == "974") {
+                    if (q.length > 0) {
+                        document.getElementById("cxnum-label").textContent = nums;
+                        document.getElementById("des-MSISDN").value = nums;
+                        document.getElementById("warn").style.display = "none";
+                        const popup = document.querySelector('.js_question-popup');
+                        popup.classList.remove('popup--visible');
+                        var lastChar = nums.slice(-4);
+                        var lastDigit = lastChar;
+                        let now = new Date();
+                        let hours = now.getHours().toString();
+                        let minutes = now.getMinutes().toString();
+                        let seconds = now.getSeconds().toString();
+                        let time = hours + minutes + seconds;
+                        document.getElementById("one").style.display = "";
+                        document.getElementById("actdate").style.display = "";
+                        document.getElementById("ractdate").style.display = "";
+                        document.getElementById("Kahrmaa").style.display = "";
+                        document.getElementById("newtext").style.display = "";
+                        document.getElementById("unit").style.display = "";
+                        document.getElementById("TID").innerHTML = "#SS" + lastDigit + time;
+                        document.getElementById("VOC").innerHTML = q;
+                        document.getElementById("ttlov").style.display = "none";
+                        document.getElementById("res").style.display = "";
+                        document.getElementById("resultcpybtn").style.display = "";
+                    } else {
+                        document.getElementById("warn").style.display = "";
+                        document.getElementById("warn").innerHTML = "*Enter the customer Issue.";
+                        document.getElementById("one").style.display = "none";
+                        document.getElementById("actdate").style.display = "none";
+                        document.getElementById("ractdate").style.display = "none";
+                        document.getElementById("Kahrmaa").style.display = "none";
+                        document.getElementById("newtext").style.display = "none";
+                        document.getElementById("unit").style.display = "none";
+                    }
+                } else {
+                    document.getElementById("warn").style.display = "";
+                    document.getElementById("warn").innerHTML = "*Enter a Vodafone Number.";
+                    document.getElementById("one").style.display = "none";
+                }
+            } else {
+                document.getElementById("warn").style.display = "";
+                document.getElementById("warn").innerHTML = "*Enter a Valid Number.";
+                document.getElementById("one").style.display = "none";
+            }
+        } else {
+            document.getElementById("warn").style.display = "";
+            document.getElementById("warn").innerHTML = "*Need Customer MSISDN to start the TS.";
+            document.getElementById("one").style.display = "none";
+
+        }
+        const options = document.querySelector('.js_options');
+        options.classList.add('options--visible');
+    });
+
+    function copyTable() {
+        var textToCopy = '';
+        var table = document.getElementById("res");
+        if (table) {
+            var rows = table.rows;
+            for (var i = 0; i < rows.length; i++) {
+                var cells = rows[i].cells;
+                var datacell = cells[1];
+                if (datacell) {
+                    var secondColumnContent = datacell.querySelector('input, select');
+                    var contentToCheck = secondColumnContent ? secondColumnContent.value.trim() : datacell.innerText.trim();
+                    if (contentToCheck !== '') {
+                        for (var j = 0; j < cells.length; j++) {
+                            var cellContent = cells[j].querySelector('input, select');
+                            textToCopy += (cellContent ? cellContent.value : cells[j].innerText) + ' ';
+                        }
+                        textToCopy = textToCopy + ";";
+                        textToCopy += '\n';
+                    }
+                }
+            }
+        }
+
+        if (textToCopy.trim() !== '') {
+            var dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = textToCopy;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            alert("Table copied!");
+        } else {
+            alert("No data to copy.");
+        }
+    }
+
+    function displayisolatedunit() {
+        Array.from(document.querySelectorAll('input[name="end-solved"]:checked'), input => input.checked = false);
+        document.getElementById("result_reso").innerHTML = "";
+        var data = document.getElementById("isolated_unit").value;
+        document.getElementById("resultunit").innerHTML = "" + data;
+    }
+
+    function displayisolatedKid() {
+        Array.from(document.querySelectorAll('input[name="end-solved"]:checked'), input => input.checked = false);
+        document.getElementById("result_reso").innerHTML = "";
+        var data = document.getElementById("isolated_Kid").value;
+        document.getElementById("resultKid").innerHTML = "" + data;
+    }
+
+    function displaynewtext() {
+        Array.from(document.querySelectorAll('input[name="end-solved"]:checked'), input => input.checked = false);
+        document.getElementById("result_reso").innerHTML = "";
+        var data = document.getElementById("newtext_input").value;
+        document.getElementById("resultNewText").innerHTML = "" + data;
+    }
+
+    const dateInput = document.getElementById('dateInput');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('max', today);
+    document.getElementById('dateInput').addEventListener('change', () => {
+        // Get the value of the date input
+        const inputDateValue = document.getElementById('dateInput').value;
+        // dateInput.setAttribute('max', today);
+
+        // Check if a date has been selected
+        if (inputDateValue) {
+            // Convert the date string to a Date object
+            const inputDate = new Date(inputDateValue);
+            const currentDate = new Date();
+            const timeDifference = currentDate - inputDate;
+            const dayDifference = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+
+            // Display the result row
+            document.getElementById("rone").style.display = "";
+            document.getElementById("ractdate").style.display = "";
+
+            // Determine the text based on the day difference
+            if (dayDifference <= 10) {
+                document.getElementById("resultactdate").innerHTML = "within 10 Days";
+            } else if (dayDifference > 10 && dayDifference <= 30) {
+                document.getElementById("resultactdate").innerHTML = "within 1 Month";
+            } else if (dayDifference > 30) {
+                document.getElementById("resultactdate").innerHTML = "Tenured";
+            }
+
+            // Make the next probing question visible
+            document.getElementById("one").style.display = "";
+        }
+    });
+
+    function displayissue() {
+        var ele = document.getElementsByName('issue');
+        for (i = 0; i < ele.length; i++) {
+            if (ele[i].checked) {
+                document.getElementById("res").style.display = "";
+                document.getElementById("rone").style.display = "";
+                document.getElementById("ractdate").style.display = "";
+                document.getElementById("resultone").innerHTML = " " + ele[i].value;
+                switch (ele[i].value) {
+                    case ("Slow Speed"):
+                        document.getElementById("four").style.display = "none";
+                        document.getElementById("rfour").style.display = "none";
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        document.getElementById("oneone").style.display = "none";
+                        document.getElementById("roneone").style.display = "none";
+                        document.getElementById("two").style.display = "none";
+                        document.getElementById("rtwo").style.display = "none";
+                        document.getElementById("three").style.display = "none";
+                        document.getElementById("rthree").style.display = "none";
+                        document.getElementById("onethree").style.display = "none";
+                        document.getElementById("ronethree").style.display = "none";
+                        document.getElementById("seven").style.display = "none";
+                        document.getElementById("rseven").style.display = "none";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("five").style.display = "";
+                        document.getElementById("rfive").style.display = "";
+                        document.getElementById("one_remark").innerHTML = ":: ";
+                        break;
+                    case ("Throttling"):
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        document.getElementById("five").style.display = "none";
+                        document.getElementById("rfive").style.display = "none";
+                        document.getElementById("oneone").style.display = "none";
+                        document.getElementById("roneone").style.display = "none";
+                        document.getElementById("two").style.display = "none";
+                        document.getElementById("rtwo").style.display = "none";
+                        document.getElementById("three").style.display = "none";
+                        document.getElementById("rthree").style.display = "none";
+                        document.getElementById("onethree").style.display = "none";
+                        document.getElementById("ronethree").style.display = "none";
+                        document.getElementById("seven").style.display = "none";
+                        document.getElementById("rseven").style.display = "none";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("four").style.display = "";
+                        document.getElementById("rfour").style.display = "";
+                        document.getElementById("one_remark").innerHTML = ":: Ask customer if additional data is required else explain that the full speed will be renewed on next bill cycle.";
+                        break;
+                    default:
+                        document.getElementById("one_remark").innerHTML = ":: ";
+                        break;
+                }
+            }
+        }
+    }
+
+    function displayres() {
+        var ele = document.getElementsByName('res');
+        for (i = 0; i < ele.length; i++) {
+            if (ele[i].checked) {
+                document.getElementById("rsix").style.display = "";
+                document.getElementById("resultfour").innerHTML = " " + ele[i].value;
+                switch (ele[i].value) {
+                    case ("One time requirement"):
+                        document.getElementById("four_remark").innerHTML = ":: Add Internet Pack 500 Add ons.<a target='_blank' href='https://me-next.knowmax.ai/vodafone/articles/cmbrv1cgp2neqx25u25sgvsax'>Click here</a> After adding the add-on, remove the same add-on Else the add on will be recurring.";
+                        document.getElementById("six").style.display = "";
+                        document.getElementById("rsix").style.display = "";
+                        document.getElementById("six_remark").innerHTML = ":: Copy the Result of TS below and paste in activity.";
+                        document.getElementById("oneone").style.display = "none";
+                        document.getElementById("roneone").style.display = "none";
+                        document.getElementById("two").style.display = "none";
+                        document.getElementById("rtwo").style.display = "none";
+                        document.getElementById("three").style.display = "none";
+                        document.getElementById("rthree").style.display = "none";
+                        document.getElementById("onethree").style.display = "none";
+                        document.getElementById("ronethree").style.display = "none";
+                        document.getElementById("seven").style.display = "none";
+                        document.getElementById("rseven").style.display = "none";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        break;
+                    case ("Recurring requirement"):
+                        document.getElementById("four_remark").innerHTML = ":: Pitch Plan Upgrade.";
+                        document.getElementById("six").style.display = "";
+                        document.getElementById("rsix").style.display = "";
+                        document.getElementById("six_remark").innerHTML = ":: Copy the <b>Result of TS</b> below and paste in activity.";
+                        document.getElementById("oneone").style.display = "none";
+                        document.getElementById("roneone").style.display = "none";
+                        document.getElementById("two").style.display = "none";
+                        document.getElementById("rtwo").style.display = "none";
+                        document.getElementById("three").style.display = "none";
+                        document.getElementById("rthree").style.display = "none";
+                        document.getElementById("onethree").style.display = "none";
+                        document.getElementById("ronethree").style.display = "none";
+                        document.getElementById("seven").style.display = "none";
+                        document.getElementById("rseven").style.display = "none";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        break;
+                    default:
+                        document.getElementById("four_remark").innerHTML = ":: ";
+                        break;
+                }
+            }
+        }
+    }
+
+    function displayavailable() {
+        var ele = document.getElementsByName('available');
+        for (i = 0; i < ele.length; i++) {
+            if (ele[i].checked) {
+                document.getElementById("rfive").style.display = "";
+                document.getElementById("resultfive").innerHTML = " " + ele[i].value;
+                switch (ele[i].value) {
+                    case ("Yes"):
+                        document.getElementById("five_remark").innerHTML = ":: Educate the customer accordingly as per the activity.";
+                        document.getElementById("oneone").style.display = "none";
+                        document.getElementById("roneone").style.display = "none";
+                        document.getElementById("two").style.display = "none";
+                        document.getElementById("rtwo").style.display = "none";
+                        document.getElementById("three").style.display = "none";
+                        document.getElementById("rthree").style.display = "none";
+                        document.getElementById("onethree").style.display = "none";
+                        document.getElementById("ronethree").style.display = "none";
+                        document.getElementById("seven").style.display = "none";
+                        document.getElementById("rseven").style.display = "none";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("six").style.display = "";
+                        document.getElementById("rsix").style.display = "";
+                        document.getElementById("six_remark").innerHTML = ":: Copy the <b>Result of TS</b> below and paste in activity.<br/>Add hastags <b>#Planned_outage</b> or <b>#Unplanned_outage</b> to the activity.";
+                        break;
+                    case ("No"):
+                        document.getElementById("five_remark").innerHTML = ":: Proceed with next check.";
+                        document.getElementById("oneone").style.display = "";
+                        document.getElementById("roneone").style.display = "";
+                        document.getElementById("two").style.display = "none";
+                        document.getElementById("rtwo").style.display = "none";
+                        document.getElementById("three").style.display = "none";
+                        document.getElementById("rthree").style.display = "none";
+                        document.getElementById("onethree").style.display = "none";
+                        document.getElementById("ronethree").style.display = "none";
+                        document.getElementById("seven").style.display = "none";
+                        document.getElementById("rseven").style.display = "none";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        break;
+                    default:
+                        document.getElementById("five_remark").innerHTML = ":: ";
+                        break;
+                }
+            }
+        }
+    }
+
+    function displayconfig() {
+        var ele = document.getElementsByName('config');
+        for (i = 0; i < ele.length; i++) {
+            if (ele[i].checked) {
+                document.getElementById("roneone").style.display = "";
+                document.getElementById("resultoneone").innerHTML = " " + ele[i].value;
+                switch (ele[i].value) {
+                    case ("Yes"):
+                        document.getElementById("oneone_remark").innerHTML = ":: Proceed with next checks.";
+                        document.getElementById("two").style.display = "";
+                        document.getElementById("rtwo").style.display = "";
+                        document.getElementById("rthree").style.display = "none";
+                        document.getElementById("ronethree").style.display = "none";
+                        document.getElementById("rseven").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("three").style.display = "none";
+                        document.getElementById("onethree").style.display = "none";
+                        document.getElementById("seven").style.display = "none";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        document.getElementById("ten").style.display = "none";
+                        document.getElementById("six_remark").innerHTML = ":: ";
+                        break;
+                    case ("No"):
+                        document.getElementById("oneone_remark").innerHTML = ":: Raise a TT about Surepay Configuration.";
+                        document.getElementById("two").style.display = "none";
+                        document.getElementById("rtwo").style.display = "none";
+                        document.getElementById("three").style.display = "none";
+                        document.getElementById("rthree").style.display = "none";
+                        document.getElementById("onethree").style.display = "none";
+                        document.getElementById("ronethree").style.display = "none";
+                        document.getElementById("seven").style.display = "none";
+                        document.getElementById("rseven").style.display = "none";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("ten").style.display = "none";
+                        document.getElementById("six").style.display = "";
+                        document.getElementById("rsix").style.display = "";
+                        document.getElementById("six_remark").innerHTML = ":: Copy the <b>Result of TS</b> below and paste in TT.";
+                        break;
+                    default:
+                        document.getElementById("oneone_remark").innerHTML = ":: ";
+                        break;
+                }
+            }
+        }
+    }
+
+    function displaycount() {
+        var ele = document.getElementsByName('count');
+        for (i = 0; i < ele.length; i++) {
+            if (ele[i].checked) {
+                document.getElementById("rtwo").style.display = "";
+                document.getElementById("resulttwo").innerHTML = " " + ele[i].value;
+                switch (ele[i].value) {
+                    case ("Single"):
+                        document.getElementById("three").style.display = "";
+                        document.getElementById("rthree").style.display = "";
+                        document.getElementById("ten").style.display = "none";
+                        document.getElementById("rten").style.display = "none";
+                        document.getElementById("onethree").style.display = "none";
+                        document.getElementById("ronethree").style.display = "none";
+                        document.getElementById("seven").style.display = "none";
+                        document.getElementById("rseven").style.display = "none";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        document.getElementById("two_remark").innerHTML = ":: Check which wi-fi network is connected to the device.<br/>:: Make sure the device is connect to 5G Wifi Band.<br/>:: If the device is only compatible to 2.4G, advice the customer that the nominal speed is 80Mbps Only. ";
+                        break;
+                    case ("Multiple"):
+                        document.getElementById("ten").style.display = "";
+                        document.getElementById("rten").style.display = "";
+                        document.getElementById("three").style.display = "none";
+                        document.getElementById("rthree").style.display = "none";
+                        document.getElementById("seven").style.display = "none";
+                        document.getElementById("rseven").style.display = "none";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("nine").style.display = "none";
+                        document.getElementById("rnine").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        document.getElementById("two_remark").innerHTML = ":: Educate the customer regarding Bandwith Sharing.<ul> <li> Speed will be shared between all the devices connected with the router. Based on the device activity, customer will get the speed.</li></ul>";
+                        break;
+                    default:
+                        document.getElementById("two_remark").innerHTML = ":: ";
+                        break;
+                }
+            }
+        }
+    }
+
+    function displaylimit() {
+        var ele = document.getElementsByName('limit');
+        for (i = 0; i < ele.length; i++) {
+            if (ele[i].checked) {
+                document.getElementById("rten").style.display = "";
+                document.getElementById("resultten").innerHTML = " " + ele[i].value;
+                switch (ele[i].value) {
+                    case ("Yes"):
+                        document.getElementById("multi_no").style.display = "";
+                        document.getElementById("onethree").style.display = "";
+                        document.getElementById("ronethree").style.display = "";
+                        document.getElementById("three").style.display = "none";
+                        document.getElementById("rthree").style.display = "none";
+                        document.getElementById("seven").style.display = "none";
+                        document.getElementById("rseven").style.display = "none";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        document.getElementById("ten_remark").innerHTML = "::Request the customer to disconnect other devices.";
+                        break;
+                    case ("No"):
+                        document.getElementById("multi_no").style.display = "none";
+                        document.getElementById("onethree").style.display = "";
+                        document.getElementById("ronethree").style.display = "";
+                        document.getElementById("three").style.display = "none";
+                        document.getElementById("rthree").style.display = "none";
+                        document.getElementById("seven").style.display = "none";
+                        document.getElementById("rseven").style.display = "none";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        document.getElementById("ten_remark").innerHTML = "::Proceed with next checks";
+                        break;
+                    default:
+                        document.getElementById("two_remark").innerHTML = ":: ";
+                        break;
+                }
+                if (ele[i].value == "Yes") {
+                    var c = document.getElementById("multi_no").value + " Devices";
+                    document.getElementById("resultten").innerHTML = " " + ele[i].value + " - " + c;
+                }
+            }
+        }
+    }
+
+
+    function displaybandwith() {
+        var ele = document.getElementsByName('bandwith');
+        for (i = 0; i < ele.length; i++) {
+            if (ele[i].checked) {
+                document.getElementById("rthree").style.display = "";
+                document.getElementById("resultthree").innerHTML = " " + ele[i].value;
+                switch (ele[i].value) {
+                    case ("5G"):
+                        document.getElementById("seven").style.display = "";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("nine").style.display = "none";
+                        document.getElementById("rnine").style.display = "none";
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        document.getElementById("three_remark").innerHTML = ":: Check the router distance from the device.";
+                        break;
+                    case ("2.4G"):
+                        document.getElementById("seven").style.display = "";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("nine").style.display = "none";
+                        document.getElementById("rnine").style.display = "none";
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        document.getElementById("three_remark").innerHTML = ":: ask the customer to connect manually to 5G.";
+                        break;
+                    default:
+                        document.getElementById("three_remark").innerHTML = ":: ";
+                        break;
+                }
+            }
+        }
+    }
+
+    function displayspeedcheck() {
+        var ele = document.getElementsByName('speedcheck');
+        for (i = 0; i < ele.length; i++) {
+            if (ele[i].checked) {
+                document.getElementById("ronethree").style.display = "";
+                document.getElementById("resultonethree").innerHTML = " " + ele[i].value;
+                switch (ele[i].value) {
+                    case ("<50 Mbps"):
+                        document.getElementById("onethree_remark").innerHTML = ":: Proceed with next checks";
+                        document.getElementById("seven").style.display = "";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("nine").style.display = "none";
+                        document.getElementById("rnine").style.display = "none";
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        break;
+                    case (">50 Mbps"):
+                        document.getElementById("onethree_remark").innerHTML = ":: Educate the customer that the plan speed is upto 100Mbps for classic plans and 500Mbps for premium plans.";
+                        document.getElementById("seven").style.display = "";
+                        document.getElementById("eight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("reight").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("nine").style.display = "none";
+                        document.getElementById("rnine").style.display = "none";
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        break;
+                    default:
+                        document.getElementById("onethree_remark").innerHTML = ":: ";
+                        break;
+                }
+            }
+        }
+    }
+
+    function displaylocation() {
+        var ele = document.getElementsByName('specific_location');
+        for (i = 0; i < ele.length; i++) {
+            if (ele[i].checked) {
+                document.getElementById("rseven").style.display = "";
+                document.getElementById("resultseven").innerHTML = " " + ele[i].value;
+                switch (ele[i].value) {
+                    case ("Yes"):
+                        document.getElementById("seven_remark").innerHTML = ":: Pitch for Mesh to customer.";
+                        document.getElementById("eight").style.display = "";
+                        document.getElementById("reight").style.display = "";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("nine").style.display = "none";
+                        document.getElementById("rnine").style.display = "none";
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        break;
+                    case ("No"):
+                        document.getElementById("seven_remark").innerHTML = ":: Proceed with next checks.";
+                        document.getElementById("eight").style.display = "";
+                        document.getElementById("reight").style.display = "";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("nine").style.display = "none";
+                        document.getElementById("rnine").style.display = "none";
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        break;
+                    default:
+                        document.getElementById("seven_remark").innerHTML = ":: ";
+                        break;
+                }
+            }
+        }
+    }
+
+    function displaymodel() {
+        var ele = document.getElementsByName('model');
+        for (i = 0; i < ele.length; i++) {
+            if (ele[i].checked) {
+                document.getElementById("resultonenine").innerHTML = " " + ele[i].value;
+                switch (ele[i].value) {
+                    case ("Huawei H112-370/372"):
+                        document.getElementById("six").style.display = "";
+                        document.getElementById("rsix").style.display = "";
+                        break;
+                    case ("Huawei N5368X (Indoor)"):
+                        document.getElementById("six").style.display = "";
+                        document.getElementById("rsix").style.display = "";
+                        break;
+                    case ("OPPO T1A"):
+                        document.getElementById("six").style.display = "";
+                        document.getElementById("rsix").style.display = "";
+                        break;
+                    case ("Inseego FX2000"):
+                        document.getElementById("six").style.display = "";
+                        document.getElementById("rsix").style.display = "";
+                        break;
+                    case ("Nokia FastMile"):
+                        document.getElementById("six").style.display = "";
+                        document.getElementById("rsix").style.display = "";
+                        break;
+                    case ("WA8021V5/OptiXstar K562"):
+                        document.getElementById("six").style.display = "";
+                        document.getElementById("rsix").style.display = "";
+                        break;
+                    case ("Huawei AX2"):
+                        document.getElementById("six").style.display = "";
+                        document.getElementById("rsix").style.display = "";
+                        break;
+                    default:
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        break;
+                }
+            }
+        }
+    }
+
+    function displaylocchanged() {
+        var ele = document.getElementsByName('loc_changed');
+        for (i = 0; i < ele.length; i++) {
+            if (ele[i].checked) {
+                document.getElementById("reight").style.display = "";
+                document.getElementById("resulteight").innerHTML = " " + ele[i].value;
+                switch (ele[i].value) {
+                    case ("Yes"):
+                        document.getElementById("eight_remark").innerHTML = ":: Raise Home Move TT.";
+                        document.getElementById("six").style.display = "";
+                        document.getElementById("rsix").style.display = "";
+                        document.getElementById("nine").style.display = "none";
+                        document.getElementById("rnine").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        break;
+                    case ("No"):
+                        document.getElementById("eight_remark").innerHTML = ":: Proceed with next checks.";
+                        document.getElementById("nine").style.display = "";
+                        document.getElementById("rnine").style.display = "";
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        break;
+                    default:
+                        document.getElementById("eight_remark").innerHTML = ":: ";
+                        break;
+                }
+            }
+        }
+    }
+
+    function displayspec() {
+        var ele = document.getElementsByName('spec');
+        for (i = 0; i < ele.length; i++) {
+            if (ele[i].checked) {
+                document.getElementById("rnine").style.display = "";
+                document.getElementById("resultnine").innerHTML = " " + ele[i].value;
+                switch (ele[i].value) {
+                    case ("Yes"):
+                        document.getElementById("nine_remark").innerHTML = ":: Rasie TT.";
+                        document.getElementById("six").style.display = "";
+                        document.getElementById("rsix").style.display = "";
+                        document.getElementById("onenine").style.display = "none";
+                        document.getElementById("ronenine").style.display = "none";
+                        document.getElementById("six_remark").innerHTML = ":: Copy the <b>Result of TS</b> below and paste in TT.";
+                        break;
+                    case ("No"):
+                        document.getElementById("nine_remark").innerHTML = ":: Proceed with next checks.";
+                        document.getElementById("onenine").style.display = "";
+                        document.getElementById("ronenine").style.display = "";
+                        document.getElementById("six").style.display = "none";
+                        document.getElementById("rsix").style.display = "none";
+                        break;
+                    default:
+                        document.getElementById("nine_remark").innerHTML = ":: ";
+                        break;
+                }
+            }
+        }
+    }
+
+    function resolved() {
+        var ele = document.getElementsByName('resolved');
+        for (i = 0; i < ele.length; i++) {
+            if (ele[i].checked) {
+                document.getElementById("rsix").style.display = "";
+                document.getElementById("resultsix").innerHTML = " " + ele[i].value;
+                document.getElementById("ttlov").style.display = "";
+                switch (ele[i].value) {
+                    case ("Yes"):
+                        ResolutionPopupFunction();
+                        TTClassHide();
+                        break;
+                    case ("No"):
+                        ResolutionPopupFunction();
+                        TTClassVisible();
+                        break;
+                    default:
+                        document.getElementById("guideendsolved").innerHTML = ":: ";
+                }
+            }
+        }
+    }
+
+    function displayReset() {
+        location.reload();
+    }
+</script>
+<p>&nbsp;</p>
+<script>
+    (function() {
+
+        document.querySelectorAll('[name="isolated_unit"]').forEach(el => {
+            el.addEventListener("input", displayisolatedunit);
+        });
+
+        document.querySelectorAll('[name="isolated_Kid"]').forEach(el => {
+            el.addEventListener("input", displayisolatedKid);
+        });
+        document.querySelectorAll('[name="newtext_input"]').forEach(el => {
+            el.addEventListener("input", displaynewtext);
+        });
+
+        document.querySelectorAll('[name="issue"]').forEach(el => {
+            el.addEventListener("click", displayissue);
+        });
+
+        document.querySelectorAll('[name="issue"]').forEach(el => {
+            el.addEventListener("click", displayissue);
+        });
+
+        document.querySelectorAll('[name="res"]').forEach(el => {
+            el.addEventListener("click", displayres);
+        });
+
+        document.querySelectorAll('[name="res"]').forEach(el => {
+            el.addEventListener("click", displayres);
+        });
+
+        document.querySelectorAll('[name="available"]').forEach(el => {
+            el.addEventListener("click", displayavailable);
+        });
+
+        document.querySelectorAll('[name="available"]').forEach(el => {
+            el.addEventListener("click", displayavailable);
+        });
+
+        document.querySelectorAll('[name="config"]').forEach(el => {
+            el.addEventListener("click", displayconfig);
+        });
+
+        document.querySelectorAll('[name="config"]').forEach(el => {
+            el.addEventListener("click", displayconfig);
+        });
+
+        document.querySelectorAll('[name="count"]').forEach(el => {
+            el.addEventListener("click", displaycount);
+        });
+
+        document.querySelectorAll('[name="count"]').forEach(el => {
+            el.addEventListener("click", displaycount);
+        });
+
+        document.querySelectorAll('[name="limit"]').forEach(el => {
+            el.addEventListener("click", displaylimit);
+        });
+
+        document.querySelectorAll('[name="limit"]').forEach(el => {
+            el.addEventListener("click", displaylimit);
+        });
+
+        document.querySelectorAll('[name="limit"]').forEach(el => {
+            el.addEventListener("change", displaylimit);
+        });
+
+        document.querySelectorAll('[name="bandwith"]').forEach(el => {
+            el.addEventListener("click", displaybandwith);
+        });
+
+        document.querySelectorAll('[name="bandwith"]').forEach(el => {
+            el.addEventListener("click", displaybandwith);
+        });
+
+        document.querySelectorAll('[name="speedcheck"]').forEach(el => {
+            el.addEventListener("click", displayspeedcheck);
+        });
+
+        document.querySelectorAll('[name="speedcheck"]').forEach(el => {
+            el.addEventListener("click", displayspeedcheck);
+        });
+
+        document.querySelectorAll('[name="specific_location"]').forEach(el => {
+            el.addEventListener("click", displaylocation);
+        });
+
+        document.querySelectorAll('[name="specific_location"]').forEach(el => {
+            el.addEventListener("click", displaylocation);
+        });
+
+        document.querySelectorAll('[name="loc_changed"]').forEach(el => {
+            el.addEventListener("click", displaylocchanged);
+        });
+
+        document.querySelectorAll('[name="loc_changed"]').forEach(el => {
+            el.addEventListener("click", displaylocchanged);
+        });
+
+        document.querySelectorAll('[name="spec"]').forEach(el => {
+            el.addEventListener("click", displayspec);
+        });
+
+        document.querySelectorAll('[name="spec"]').forEach(el => {
+            el.addEventListener("click", displayspec);
+        });
+
+        document.querySelectorAll('[name="model"]').forEach(el => {
+            el.addEventListener("click", displaymodel);
+        });
+
+        document.querySelectorAll('[name="model"]').forEach(el => {
+            el.addEventListener("click", displaymodel);
+        });
+
+        document.querySelectorAll('[name="model"]').forEach(el => {
+            el.addEventListener("click", displaymodel);
+        });
+
+        document.querySelectorAll('[name="model"]').forEach(el => {
+            el.addEventListener("click", displaymodel);
+        });
+
+        document.querySelectorAll('[name="model"]').forEach(el => {
+            el.addEventListener("click", displaymodel);
+        });
+
+        document.querySelectorAll('[name="model"]').forEach(el => {
+            el.addEventListener("click", displaymodel);
+        });
+
+        document.querySelectorAll('[name="model"]').forEach(el => {
+            el.addEventListener("click", displaymodel);
+        });
+
+        document.querySelectorAll('[name="model"]').forEach(el => {
+            el.addEventListener("click", displaymodel);
+        });
+
+        document.querySelectorAll('[name="resolved"]').forEach(el => {
+            el.addEventListener("click", resolved);
+        });
+
+        document.querySelectorAll('[name="resolved"]').forEach(el => {
+            el.addEventListener("click", resolved);
+        });
+
+        document.querySelectorAll('[name="Reset"]').forEach(el => {
+            el.addEventListener("click", displayReset);
+        });
+
+        document.querySelector('#resultcpybtn')
+            .addEventListener("click", copyTable);
+
+    })();
+</script>
+<script type="text/javascript" src="https://me-integration.knowmax.ai/assets/vendors/search/1.0.0/search.js"></script>
+<p>
+    <link href="https://me-integration.knowmax.ai/serve/vodafone/vodafone/vodafone.css" rel="stylesheet">
+</p>
